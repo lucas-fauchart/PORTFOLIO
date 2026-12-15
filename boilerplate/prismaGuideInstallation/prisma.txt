@@ -1,0 +1,94 @@
+##### Installation de Prisma #####
+
+# Installer Prisma :
+
+npm install prisma@6 --save-dev
+
+# Puis installer Prisma Client :
+
+npm install @prisma/client@6
+
+
+
+##### Configuration de Prisma #####
+
+## Créer un fichier `schema.prisma`.
+
+## Configuration du générateur
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+## MongoDB
+
+datasource db {
+    provider = "mongodb"
+    url      = env("DATABASE_URL")
+}
+
+model Teste {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  nom             String
+  nombrePersonnes Int
+  message         String?
+  statut          String   @default("En attente")
+  createdAt       DateTime @default(now())
+}
+
+## PostgreSQL
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Teste {
+  id              String   @id @default(cuid())
+  nom             String
+  nombrePersonnes Int
+  message         String?
+  statut          String   @default("En attente")
+  createdAt       DateTime @default(now())
+}
+
+## SQLite
+
+datasource db {
+    provider = "sqlite"
+    url      = env("DATABASE_URL")
+}
+
+model Teste {
+    id              String   @id @default(cuid())
+    nom             String
+    nombrePersonnes Int
+    message         String?
+    statut          String   @default("En attente")
+    createdAt       DateTime @default(now())
+}
+
+## MySQL
+
+datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
+}
+
+model Teste {
+    id              String   @id @default(cuid())
+    nom             String
+    nombrePersonnes Int
+    message         String?  @db.Text
+    statut          String   @default("En attente")
+    createdAt       DateTime @default(now())
+}
+
+
+
+##### Configuration du package.json #####
+
+## Ajouter les deux scripts suivants dans `package.json` :
+
+"build": "npx prisma generate && next build",
+"postinstall": "npx prisma generate"
