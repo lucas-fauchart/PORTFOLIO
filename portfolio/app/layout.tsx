@@ -26,23 +26,23 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "DevWeb | Agence de développement web.",
-    template: "%s | Agence DevWev",
+    default: "Lucas Fauchart | Développeur Web",
+    template: "%s | Développeur Web",
   },
-  description: "DevWeb est une entreprise fictive de développement de site web.",
+  description: "Création de sites internet sur-mesure, rapides et optimisés pour booster l'activité des professionnels.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "DevWeb"
+    title: "Lucas Fauchart | Développeur Web"
   },
   verification: {
-    google: 'qyr0gjKCjf8ejdCa6qUCB-58fijIYbloWEeBSVLdt40'
+    google: ''  //----------------NE PAS OUBLIER------------------
   },
   openGraph:{
-    siteName: "DevWeb",
-    title: "DevWeb | Agence de développement web.",
-    description: "DevWeb est une entreprise fictive de développement de site web.",
-    url: "https://devweb-entreprise-fictive.vercel.app/",
+    siteName: "Lucas Fauchart",
+    title: "Lucas Fauchart | Développeur Web",
+    description: "Création de sites internet sur-mesure, rapides et optimisés pour booster l'activité des professionnels.",
+    url: "", //----------------NE PAS OUBLIER------------------
     type: "website",
   }
 };
@@ -61,7 +61,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: "#0a0a0a",
+  themeColor: "#16111f",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
