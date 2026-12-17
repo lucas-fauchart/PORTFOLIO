@@ -75,7 +75,7 @@ function SheetContent({
           <SheetPrimitive.Close data-slot="sheet-close" asChild>
             <Button
               variant="ghost"
-              className={cn("absolute top-4 right-4 bg-secondary", isIosPwa && "top-16")}
+              className={cn("absolute top-4 right-4 bg-tranparent border-boerder/10 active:scale-95", isIosPwa && "top-16")}
               size="icon-sm"
             >
               <XIcon
