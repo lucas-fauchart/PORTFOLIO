@@ -6,7 +6,7 @@ import { Prestation } from "@/components/section/prestation";
 export default function Home() {
   return (
     <>
-      <div className="h-100"/>
+      <Introduction/>
     </>
   );
 }

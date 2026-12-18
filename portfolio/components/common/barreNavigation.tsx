@@ -4,7 +4,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import React from "react"
-import { Menu, ArrowUpRight, ArrowDown, FolderBookmark, Toolbox, UserRound, House } from "lucide-react"
+import { Menu, Send, ArrowDown, FolderBookmark, Toolbox, UserRound, House } from "lucide-react"
 import { motion } from "framer-motion"
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu"
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/components/ui/sheet"
@@ -12,11 +12,10 @@ import { Button } from "@/components/ui/button"
 import { useIsIosPwa } from "@/hooks/useIsIosPwa";
 import { cn } from "cn";
 import Image from "next/image"
-import { Separateur } from "../custom/separateur"
 
 //Liste des catégories
 const categories = [
-    { label: "Accueil", href: "/", icone: House },
+    { label: "Accueil", href: "/#accueil", icone: House },
     { label: "Projets", href:"/#projets", icone: FolderBookmark  },
     { label: "Services", href:"/#services", icone: Toolbox  },
     { label: "A propos", href:"/#a-propos", icone: UserRound  },
@@ -28,8 +27,21 @@ export function BarreNavigation(){
     const router = useRouter()
     const isIosPwa = useIsIosPwa()
 
+    //Handle redirection
     const handleRedirectionMeContacter = () => {
         router.push("/#me-contacter")
+    }
+
+    const handleSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+        e.preventDefault()
+
+        const element = document.getElementById(id)
+
+        if (element) {
+            element.scrollIntoView({ behavior: "smooth" })
+
+            window.history.pushState(null, "", `#${id}`)
+        }
     }
 
     return(
@@ -52,11 +64,11 @@ export function BarreNavigation(){
                         {categories.map((uneCategorie, index) => (
                             <motion.div key={uneCategorie.label} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: index * 0.1, ease: "easeOut"}}> 
                                 <NavigationMenuItem> 
-                                    <NavigationMenuLink asChild className={`${navigationMenuTriggerStyle()} relative bg-transparent font-bold hover:bg-tranparent text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2 group/link`}>
-                                        <Link href={uneCategorie.href}>
+                                    <NavigationMenuLink asChild className={`${navigationMenuTriggerStyle()} relative bg-transparent hover:bg-tranparent text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2 group/link`}>
+                                        <a href={uneCategorie.href}>
                                             {uneCategorie.label}
                                             <span className="absolute bottom-1 left-2 right-2 h-[2px] bg-primary scale-x-0 group-hover/link:scale-x-100 transition-transform duration-300 origin-center ease-out"/>
-                                        </Link>
+                                        </a>
                                     </NavigationMenuLink>
                                 </NavigationMenuItem>
                             </motion.div>
@@ -66,11 +78,11 @@ export function BarreNavigation(){
 
                 {/* Bouton d'action PC */}
                 <motion.div className="hidden lg:flex items-center" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, delay: 0.4}}>
-                    <Button size="sm" onClick={handleRedirectionMeContacter} className="gap-2 p-4 font-bold group/btn relative overflow-hidden transition-all duration-300 hover:shadow-[0_0_15px_rgba(217,242,36,0.2)] hover:bg-primary active:scale-95" aria-label="Me contacter">
+                    <Button size="sm" onClick={handleRedirectionMeContacter} className="gap-2 p-4 group/btn relative overflow-hidden transition-all duration-300 hover:shadow-[0_0_15px_rgba(217,242,36,0.2)] hover:bg-primary active:scale-95" aria-label="Me contacter">
                         <span>Me contacter</span> 
                         <span className="relative inline-flex w-4 h-4 items-center justify-center">
-                            <ArrowUpRight strokeWidth={3.5} className="w-4 h-4 transition-all duration-500 es-out group-hover/btn:opacity-0 group-hover/btn:rotate-45 group-hover/btn:scale-75"/>
-                            <ArrowDown strokeWidth={3.5} className="w-4 h-4 absolute inset-0 opacity-0 -rotate-45 scale-75 transition-all duration-500 ease-out group-hover/btn:opacity-100 group-hover/btn:rotate-0 group-hover/btn:scale-100 group-hover/btn:translate-x-0.5"/>
+                            <Send className="w-4 h-4 transition-all duration-500 ease-out group-hover/btn:opacity-0 group-hover/btn:rotate-45 group-hover/btn:scale-75"/>
+                            <ArrowDown className="w-4 h-4 absolute inset-0 opacity-0 -rotate-90 scale-75 transition-all duration-500 ease-out group-hover/btn:opacity-100 group-hover/btn:rotate-0 group-hover/btn:scale-100 group-hover/btn:translate-x-0.5"/>
                         </span>
                     </Button>
                 </motion.div>
@@ -96,12 +108,12 @@ export function BarreNavigation(){
                                     return(
                                         <motion.div key={uneCategorie.label} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ type: "spring", stiffness: 260, damping: 22, delay: index * 0.10 }}>
                                             <SheetClose asChild>
-                                                <Link href={uneCategorie.href} className="text-lg font-bold transition-colors py-2 pl-4 relative block w-fit group/mobile-link transition-transform duration-300 active:scale-95">
+                                                <a href={uneCategorie.href} className="text-lg transition-colors py-2 pl-4 relative block w-fit group/mobile-link transition-transform duration-300 active:scale-95">
                                                     <span className="flex flex-row items-center justify-center gap-2" aria-hidden="true">
-                                                        <Icone strokeWidth={2.5} className="w-5 h-5"/> 
+                                                        <Icone className="w-5 h-5"/> 
                                                         {uneCategorie.label}
                                                     </span>
-                                                </Link>
+                                                </a>
                                             </SheetClose>
                                         </motion.div>
                                     )
@@ -110,8 +122,8 @@ export function BarreNavigation(){
                                 <div className="flex flex-col space-y-2 mt-6">
                                     <motion.div className=" mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2, delay: 0.5 }}>
                                         <SheetClose asChild>
-                                            <Button onClick={handleRedirectionMeContacter} className="w-full gap-2 px-6 py-4 font-bold hover:bg-primary active:scale-95" aria-label="Me contacter">
-                                                Me contacter <ArrowDown strokeWidth={3.5} className="w-4 h-4" aria-hidden="true"/>
+                                            <Button onClick={handleRedirectionMeContacter} className="w-full gap-2 px-6 py-4 hover:bg-primary active:scale-95" aria-label="Me contacter">
+                                                Me contacter <Send className="w-4 h-4" aria-hidden="true"/>
                                             </Button>
                                         </SheetClose>
                                     </motion.div>

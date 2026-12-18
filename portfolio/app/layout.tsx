@@ -11,17 +11,23 @@ import { GestionnaireScripts } from "@/components/custom/gestionnaireScripts";
 import { ProtectionContenu } from "@/components/custom/protectionContenu";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeCouleur } from "@/components/custom/themeCouleur";
+import { Zalando_Sans_SemiExpanded, Lora, JetBrains_Mono } from "next/font/google";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fontSans = Zalando_Sans_SemiExpanded({
   subsets: ["latin"],
+  variable: "--font-sans",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fontSerif = Lora({
   subsets: ["latin"],
+  variable: "--font-serif",
+});
+
+const fontMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -66,7 +72,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}>
+    <html lang="en" suppressHydrationWarning className={cn("h-full", "antialiased", fontMono.variable, fontSans.variable, fontSerif.variable, "font-sans", inter.variable)}>
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}/>
         <div aria-hidden="true" className="fixed inset-0 -z-10 pointer-events-none bg-quadrillage"/>

@@ -46,6 +46,7 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --breakpoint-xs: 500px;
 }
 
 :root {
@@ -104,6 +105,10 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  html  {
+    scroll-behavior: smooth;
+    scroll-padding-top: 10px
   }
   body {
     @apply bg-background text-foreground;
