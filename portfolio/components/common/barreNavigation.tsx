@@ -82,7 +82,7 @@ export function BarreNavigation(){
                         <span>Me contacter</span> 
                         <span className="relative inline-flex w-4 h-4 items-center justify-center">
                             <Send className="w-4 h-4 transition-all duration-500 ease-out group-hover/btn:opacity-0 group-hover/btn:rotate-45 group-hover/btn:scale-75"/>
-                            <ArrowDown className="w-4 h-4 absolute inset-0 opacity-0 -rotate-90 scale-75 transition-all duration-500 ease-out group-hover/btn:opacity-100 group-hover/btn:rotate-0 group-hover/btn:scale-100 group-hover/btn:translate-x-0.5"/>
+                            <ArrowDown className="w-4 h-4 absolute inset-0 opacity-0 -rotate-90 scale-75 transition-all duration-500 ease-out group-hover/btn:opacity-100 group-hover/btn:rotate-0 group-hover/btn:scale-100 group-hover/btn:translate-x-0.5" aria-hidden="true"/>
                         </span>
                     </Button>
                 </motion.div>
