@@ -76,7 +76,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}/>
         <div aria-hidden="true" className="fixed inset-0 -z-10 pointer-events-none bg-quadrillage"/>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <BarreNavigation/>
           <main>
             {children} 
@@ -89,7 +88,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ApparitionFonduHautProps>
             <PiedPage/>
           </ApparitionFonduHautProps> 
-        </ThemeProvider>
       </body>
     </html>
   );
